@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kotteswaran V — AI Engineer</title>
+  <meta name="description" content="Kotteswaran V — AI Engineer building production multi-agent voice assistants, speech pipelines and HIPAA-compliant healthcare AI." />
+  <script>
+    (function () {
+      var t = localStorage.getItem('theme');
+      if (!t) t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="loading" data-route="home">
+
+  <canvas id="neural" aria-hidden="true"></canvas>
+
+  <!-- Boot loader -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader-inner">
+      <div class="loader-core"><span></span><span></span><span></span></div>
+      <div class="loader-log mono" id="loaderLog"></div>
+      <div class="loader-bar"><span id="loaderBar"></span></div>
+      <div class="loader-pct mono" id="loaderPct">0%</div>
+    </div>
+  </div>
+
+  <!-- Route transition -->
+  <div class="route-fx" id="routeFx" aria-hidden="true">
+    <div class="rf-cols" id="rfCols"></div>
+    <div class="rf-center">
+      <div class="rf-label mono">router › resolving</div>
+      <div class="rf-path mono" id="rfPath">/home</div>
+      <div class="rf-bar"><span></span></div>
+    </div>
+  </div>
+
+  <div class="progress" id="progress"></div>
+  <div class="cursor" id="cursor" aria-hidden="true"></div>
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+  <!-- Nav -->
+  <header class="nav" id="nav">
+    <a href="#/home" class="logo"><span class="logo-mark">K</span><span class="logo-text">kotteswaran<span class="accent">.ai</span></span></a>
+    <nav class="nav-links" id="navLinks"><span class="nav-ind" id="navInd"></span></nav>
+    <div class="nav-actions">
+      <button class="kbd-btn" id="paletteBtn" aria-label="Open command palette"><span>Search</span><kbd>Ctrl K</kbd></button>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark / light theme">
+        <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <!-- Side page indicator -->
+  <nav class="dots" id="dots" aria-label="Pages"></nav>
+
+  <main id="app">
+
+    <!-- ================= HOME ================= -->
+    <section class="page" data-page="home">
+      <div class="hero">
+        <div class="hero-content">
+          <div class="pill reveal"><span class="dot"></span> Currently building at S10 Healthcare</div>
+          <h1 class="hero-title">
+            <span class="hi reveal">Hi, I'm</span>
+            <span class="name" id="heroName">Kotteswaran V</span>
+          </h1>
+          <p class="hero-role reveal"><span class="muted">&gt;</span> <span id="typed"></span><span class="caret">▍</span></p>
+          <p class="hero-sub reveal">
+            I build <strong>production AI systems</strong>: multi-agent voice assistants, speech pipelines, and
+            HIPAA-compliant healthcare apps with EHR integration. I work on the model and on the interface people use.
+          </p>
+          <div class="hero-cta reveal">
+            <a href="#/projects" class="btn btn-primary magnetic">See my work <span>→</span></a>
+            <a href="#/lab" class="btn btn-ghost magnetic">⚗ Try the live demos</a>
+          </div>
+          <div class="hero-stats" data-stagger>
+            <div class="hs reveal" data-anim="scale"><b data-count="28">0</b><span>agents in production</span></div>
+            <div class="hs reveal" data-anim="scale"><b><span data-count="2">0</span>+</b><span>years of production AI</span></div>
+            <div class="hs reveal" data-anim="scale"><b data-count="3">0</b><span>EHRs integrated</span></div>
+            <div class="hs reveal" data-anim="scale"><b data-count="7">0</b><span>AI products built</span></div>
+          </div>
+        </div>
+        <div class="scroll-hint" aria-hidden="true"><span></span></div>
+      </div>
+
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee-track" id="marquee"></div>
+      </div>
+
+      <div class="section">
+        <div class="section-head reveal">
+          <span class="eyebrow mono" data-scramble>// what I do</span>
+          <h2><span data-scramble>Four things I'm</span> <span class="grad" data-scramble>good at</span></h2>
+        </div>
+        <div class="do-grid" data-stagger>
+          <article class="do card spot reveal" data-anim="flip">
+            <div class="do-ic">🤖</div>
+            <h3>Agentic AI &amp; Multi-Agent Systems</h3>
+            <p>Dynamic routing, tool calling, RAG pipelines and workflow orchestration, built with LangChain and LangGraph.</p>
+          </article>
+          <article class="do card spot reveal" data-anim="flip">
+            <div class="do-ic">🎙️</div>
+            <h3>Voice &amp; Speech AI</h3>
+            <p>Speech-to-text and text-to-speech pipelines on Twilio, Telnyx and Plivo, with memory that keeps conversations human.</p>
+          </article>
+          <article class="do card spot reveal" data-anim="flip">
+            <div class="do-ic">🩺</div>
+            <h3>Healthcare AI</h3>
+            <p>HIPAA-compliant apps with EHR integration (ModMed, eCW, Athena), from live visit notes to patient chat.</p>
+          </article>
+          <article class="do card spot reveal" data-anim="flip">
+            <div class="do-ic">🧱</div>
+            <h3>Full-stack product</h3>
+            <p>Python, FastAPI, React, Node.js and ReactFlow, so I can take an AI product from the model to a working interface.</p>
+          </article>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-head reveal">
+          <span class="eyebrow mono" data-scramble>// explore</span>
+          <h2><span data-scramble>Pick a</span> <span class="grad" data-scramble>route</span></h2>
+        </div>
+        <div class="explore" id="explore" data-stagger></div>
+      </div>
+    </section>
+
+    <!-- ================= ABOUT ================= -->
+    <section class="page" data-page="about">
+      <div class="section page-top">
+        <div class="section-head reveal">
+          <span class="eyebrow mono" data-scramble>01 / about</span>
+          <h2><span data-scramble>From the model to</span> <span class="grad" data-scramble>the interface</span></h2>
+        </div>
+        <div class="about-grid">
+          <div class="about-text">
+            <p class="lead reveal" data-anim="left">
+              I'm an AI Engineer with <strong>2+ years</strong> of experience shipping AI to production for healthcare
+              and other industries.
+            </p>
+            <p class="reveal" data-anim="left">
+              Most of my work is conversational AI that answers real phone calls, writes real clinical notes, and keeps
+              running without anyone watching it: multi-agent voice assistants, speech pipelines, and HIPAA-compliant
+              applications with EHR integration.
+            </p>
+            <p class="reveal" data-anim="left">
+              I also know the full stack (Python, FastAPI, React, Node.js), so I can take a product from the first
+              prompt to the dashboard people use every day.
+            </p>
+          </div>
+          <div class="terminal card reveal" data-anim="right">
+            <div class="term-bar"><i></i><i></i><i></i><span class="mono">kotteswaran.json</span></div>
+            <pre class="term-body mono" id="profileJson"></pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-head reveal">
+          <span class="eyebrow mono" data-scramble>// how I build</span>
+          <h2><span data-scramble>Principles that</span> <span class="grad" data-scramble>run in production</span></h2>
+        </div>
+        <div class="principles" id="principles" data-stagger></div>
+      </div>
+
+      <div class="section">
+        <div class="section-head reveal">
+          <span class="eyebrow mono" data-scramble>// journey</span>
+          <h2><span data-scramble>The path</span> <span class="grad" data-scramble>so far</span></h2>
+          <p class="muted section-sub">Click a milestone.</p>
+        </div>
+        <div class="journey reveal" id="journey">
+          <div class="j-track"><span class="j-fill" id="jFill"></span></div>
+          <div class="j-steps" id="jSteps"></div>
+          <div class="j-detail card" id="jDetail"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SKILLS ================= -->
+    <section class="page" data-page="skills">
+      <div class="section page-top">
+        <div class="section-head reveal">
+          <span class="eyebrow mono" data-scramble>02 / skills</span>
+          <h2><span data-scramble>My skill</span> <span class="grad" data-scramble>neural graph</span></h2>
+          <p class="muted section-sub">44 skills in 5 clusters. Hover or tap a node to see where I've used it, or search.</p>
+        </div>
+        <div class="skill-controls reveal">
+          <div class="search">
+            <span>⌕</span><input id="skillSearch" type="text" placeholder="Search skills (try “speech” or “Lang”)" autocomplete="off" />
+          </div>
+          <div class="seg" id="skillView">
+            <button class="active" data-v="graph">◎ Graph</button>
+            <button data-v="list">☰ List</button>
+          </div>
+        </div>
+        <div class="legend reveal" id="legend"></div>
+        <div class="skill-stage reveal" data-anim="scale" id="skillStage">
+          <div class="graph-wrap"><svg id="skillGraph" viewBox="0 0 1000 1000" role="img" aria-label="Skill graph"></svg></div>
+          <aside class="skill-info card" id="skillInfo"></aside>
+        </div>
+        <div class="skill-list" id="skillList" hidden></div>
+      </div>
+    </section>
+
+    <!-- ================= EXPERIENCE ================= -->
+    <section class="page" data-page="experience">
+      <div class="section page-top">
+        <div class="section-head reveal">
+          <span class="eyebrow mono" data-scramble>03 / experience</span>
+          <h2><span data-scramble>Where I</span> <span class="grad" data-scramble>ship</span></h2>
+        </div>
+        <div class="exp-grid">
+          <article class="role card reveal" data-anim="left">
+            <div class="role-head">
+              <div class="role-logo">S10</div>
+              <div>
+                <h3 id="roleTitle"></h3>
+                <p class="accent" id="roleCompany"></p>
+              </div>
+              <span class="tag mono" id="rolePeriod"></span>
+            </div>
+            <ul class="role-list" id="roleList"></ul>
+          </article>
+
+          <div class="fleet card reveal" data-anim="right">
+            <div class="fleet-head">
+              <div>
+                <h3>Agent fleet</h3>
+                <p class="muted small">About 28 agents in production. Click any agent to make it fail and watch the automatic fallback.</p>
+              </div>
+              <label class="switch"><input type="checkbox" id="chaos" /><span></span><em class="mono">chaos mode</em></label>
+            </div>
+            <div class="fleet-stats mono">
+              <div><b id="fOnline">0</b><span>online</span></div>
+              <div><b id="fFall">0</b><span>fallbacks handled</span></div>
+              <div><b>0</b><span>manual fixes</span></div>
+            </div>
+            <div class="fleet-grid" id="fleetGrid"></div>
+            <div class="fleet-log mono" id="fleetLog"></div>
+            <p class="muted tiny">Illustration of fallback handling, not live production data.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= LAB ================= -->
+    <section class="page" data-page="lab">
+      <div class="section page-top">
+        <div class="section-head reveal">
+          <span class="eyebrow mono" data-scramble>04 / lab</span>
+          <h2><span data-scramble>See the pipelines</span> <span class="grad" data-scramble>run</span></h2>
+          <p class="muted section-sub">Simplified versions of the systems I build. Pick a demo and press run.</p>
+        </div>
+        <div class="seg big reveal" id="labTabs">
+          <button class="active" data-lab="voice">📞 Voice agent call</button>
+          <button data-lab="notes">🩺 Visit → clinical note</button>
+        </div>
+
+        <!-- Voice demo -->
+        <div class="lab-panel card reveal" data-anim="scale" id="lab-voice">
+          <div class="scenarios" id="scenarios">
+            <button class="chipbtn active" data-s="book">📅 Book appointment</button>
+            <button class="chipbtn" data-s="follow">🔁 Follow-up</button>
+            <button class="chipbtn" data-s="enquiry">💬 General enquiry</button>
+            <button class="chipbtn" data-s="human">🧑‍💼 Handoff to human</button>
+          </div>
+          <div class="flow" id="flow">
+            <div class="fcol"><div class="fnode" data-n="caller"><span>📞</span>Caller</div></div>
+            <div class="fcol"><div class="fnode" data-n="tel"><span>☎️</span>Telephony<small>Twilio · Telnyx</small></div></div>
+            <div class="fcol"><div class="fnode" data-n="stt"><span>🎙️</span>Speech-to-Text<small>streaming</small></div></div>
+            <div class="fcol"><div class="fnode" data-n="router"><span>🧭</span>Router<small>LangGraph</small></div></div>
+            <div class="fcol stack">
+              <div class="fnode" data-n="book"><span>📅</span>Booking</div>
+              <div class="fnode" data-n="follow"><span>🔁</span>Follow-up</div>
+              <div class="fnode" data-n="enquiry"><span>💬</span>Enquiry · RAG</div>
+              <div class="fnode" data-n="human"><span>🧑‍💼</span>Human</div>
+            </div>
+            <div class="fcol"><div class="fnode" data-n="tts"><span>🔊</span>Text-to-Speech<small>streaming</small></div></div>
+          </div>
+          <div class="wave-bar" id="waveBar" aria-hidden="true"></div>
+          <div class="play-bottom">
+            <div class="log mono" id="log"><div class="muted">// press “Run call” to start</div></div>
+            <button class="btn btn-primary magnetic" id="runCall">▶ Run call</button>
+          </div>
+        </div>
+
+        <!-- Notes demo -->
+        <div class="lab-panel card" id="lab-notes" hidden>
+          <div class="pipe" id="notesPipe"></div>
+          <div class="notes-grid">
+            <div class="notes-col">
+              <div class="col-title mono"><span class="rec"></span> live transcript</div>
+              <div class="transcript" id="transcript"><div class="muted">// press “Run visit” to start</div></div>
+            </div>
+            <div class="notes-col">
+              <div class="col-title mono">✦ encounter note · multi-LLM</div>
+              <div class="note" id="note"></div>
+            </div>
+          </div>
+          <div class="play-bottom">
+            <p class="muted tiny">Sample data, not a real patient. The real pipeline is HIPAA-compliant.</p>
+            <button class="btn btn-primary magnetic" id="runNotes">▶ Run visit</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PROJECTS ================= -->
+    <section class="page" data-page="projects">
+      <div class="section page-top">
+        <div class="section-head reveal">
+          <span class="eyebrow mono" data-scramble>05 / projects</span>
+          <h2><span data-scramble>Things I've</span> <span class="grad" data-scramble>built</span></h2>
+          <p class="muted section-sub">Click a card to open its pipeline.</p>
+        </div>
+        <div class="filters reveal" id="filters">
+          <button class="chipbtn active" data-f="all">All</button>
+          <button class="chipbtn" data-f="health">Healthcare</button>
+          <button class="chipbtn" data-f="voice">Voice</button>
+          <button class="chipbtn" data-f="auto">Automation</button>
+        </div>
+        <div class="projects" id="projectGrid"></div>
+      </div>
+    </section>
+
+    <!-- ================= CONTACT ================= -->
+    <section class="page" data-page="contact">
+      <div class="section page-top">
+        <div class="contact-wrap">
+          <div class="contact-card card reveal" data-anim="scale">
+            <span class="eyebrow mono" data-scramble>06 / contact</span>
+            <h2><span data-scramble>Let's build something</span> <span class="grad" data-scramble>intelligent</span></h2>
+            <p class="muted">Open to AI engineering roles, collaborations, and interesting problems in voice AI and agentic systems.</p>
+            <div class="contact-actions">
+              <button class="btn btn-primary magnetic copy" data-copy="hari200126@gmail.com">✉ hari200126@gmail.com</button>
+              <a class="btn btn-ghost magnetic" href="tel:+916382463618">☏ +91 63824 63618</a>
+            </div>
+          </div>
+          <form class="compose card reveal" data-anim="flip" id="compose">
+            <div class="term-bar"><i></i><i></i><i></i><span class="mono">new_message.prompt</span></div>
+            <label><span class="mono">name</span><input name="name" required placeholder="Your name" /></label>
+            <label><span class="mono">subject</span><input name="subject" placeholder="What's it about?" /></label>
+            <label><span class="mono">message</span><textarea name="message" rows="5" required placeholder="Tell me about the problem you're solving…"></textarea></label>
+            <button class="btn btn-primary magnetic" type="submit">➤ Send via email app</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p class="muted">© <span id="year"></span> Kotteswaran V · AI Engineer</p>
+    <p class="muted mono small">Tip: <kbd>Ctrl K</kbd> to search · <kbd>←</kbd> <kbd>→</kbd> to switch pages</p>
+  </footer>
+
+  <!-- Project modal -->
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-box card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" data-close aria-label="Close">✕</button>
+      <div class="modal-icon" id="modalIcon"></div>
+      <h3 id="modalTitle"></h3>
+      <div class="mpipe" id="modalPipe"></div>
+      <div id="modalBody"></div>
+      <div class="modal-tags" id="modalTags"></div>
+      <div id="modalAction"></div>
+    </div>
+  </div>
+
+  <!-- Command palette -->
+  <div class="palette" id="palette" aria-hidden="true">
+    <div class="palette-backdrop" data-pclose></div>
+    <div class="palette-box card" role="dialog" aria-modal="true" aria-label="Command palette">
+      <div class="palette-input"><span>›</span><input id="paletteInput" placeholder="Type a command or page…" autocomplete="off" /><kbd>Esc</kbd></div>
+      <ul class="palette-list" id="paletteList" role="listbox"></ul>
+    </div>
+  </div>
+
+  <!-- Ask my AI -->
+  <button class="chat-fab" id="chatFab" aria-label="Ask my AI assistant">
+    <span class="fab-core"></span><span class="fab-label">Ask my AI</span>
+  </button>
+  <div class="chat card" id="chat" aria-hidden="true">
+    <div class="chat-head">
+      <div class="chat-avatar"><span></span></div>
+      <div>
+        <strong>Kotteswaran's agent</strong>
+        <p class="muted tiny mono">scripted · answers from my resume</p>
+      </div>
+      <button class="chat-x" id="chatClose" aria-label="Close chat">✕</button>
+    </div>
+    <div class="chat-body" id="chatBody"></div>
+    <div class="chat-sugg" id="chatSugg"></div>
+    <form class="chat-input" id="chatForm">
+      <input id="chatInput" placeholder="Ask about my skills, projects…" autocomplete="off" />
+      <button type="submit" aria-label="Send">➤</button>
+    </form>
+  </div>
+
+  <div class="toast mono" id="toast"></div>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

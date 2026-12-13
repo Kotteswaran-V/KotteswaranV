@@ -1,0 +1,187 @@
+/* All portfolio content, taken from the resume. Edit here to update the site. */
+window.PF = {
+  name: 'Kotteswaran V',
+  email: 'hari200126@gmail.com',
+  phone: '+91 63824 63618',
+  phoneHref: 'tel:+916382463618',
+
+  routes: [
+    { id: 'home', label: 'Home', icon: '⌂', mode: 'network', desc: 'Start here' },
+    { id: 'about', label: 'About', icon: '◉', mode: 'helix', desc: 'Who I am and how I build' },
+    { id: 'skills', label: 'Skills', icon: '✦', mode: 'orbit', desc: 'The interactive skill graph' },
+    { id: 'experience', label: 'Experience', icon: '▤', mode: 'stream', desc: 'S10 Healthcare and the agent fleet' },
+    { id: 'lab', label: 'Lab', icon: '⚗', mode: 'wave', desc: 'Live demos of my pipelines' },
+    { id: 'projects', label: 'Projects', icon: '◈', mode: 'grid', desc: 'Things I have built' },
+    { id: 'contact', label: 'Contact', icon: '✉', mode: 'rings', desc: 'Get in touch' },
+  ],
+
+  roles: [
+    'AI Engineer',
+    'Multi-Agent Systems Builder',
+    'Voice AI & Speech Pipelines',
+    'Healthcare AI · HIPAA · EHR',
+    'Full stack: FastAPI + React',
+  ],
+
+  skillCats: {
+    ai: { label: 'AI / ML', note: 'The core of my work: LLM-powered agents that reason, call tools and retrieve knowledge.' },
+    fw: { label: 'Frameworks', note: 'What I use to build agents, train models and serve them behind APIs.' },
+    web: { label: 'Web', note: 'The full-stack side that lets me take an AI product from model to working interface.' },
+    speech: { label: 'Speech & Telephony', note: 'Real-time speech-to-text, text-to-speech and telephony for conversational AI.' },
+    int: { label: 'Integrations', note: 'EHR systems, compliance, and the social platforms my automation agents work with.' },
+  },
+
+  // rel = keys of related work (projects or "s10" for the S10 Healthcare role)
+  skills: [
+    { n: 'Python', c: 'ai', rel: ['s10'] },
+    { n: 'Machine Learning', c: 'ai', rel: ['s10'] },
+    { n: 'Deep Learning', c: 'ai', rel: [] },
+    { n: 'NLP', c: 'ai', rel: ['s10', 'chat'] },
+    { n: 'Generative AI', c: 'ai', rel: ['campaign', 'website', 'form'] },
+    { n: 'LLMs', c: 'ai', rel: ['notes', 's10'] },
+    { n: 'Prompt Engineering', c: 'ai', rel: ['s10'] },
+    { n: 'RAG', c: 'ai', rel: ['s10'] },
+    { n: 'Agentic AI', c: 'ai', rel: ['s10', 'campaign'] },
+    { n: 'AI Agents', c: 'ai', rel: ['s10', 'voice'] },
+    { n: 'Multi-Agent Systems', c: 'ai', rel: ['s10', 'voice'] },
+    { n: 'MCP', c: 'ai', rel: [] },
+
+    { n: 'LangChain', c: 'fw', rel: ['s10'] },
+    { n: 'LangGraph', c: 'fw', rel: ['s10'] },
+    { n: 'PyTorch', c: 'fw', rel: [] },
+    { n: 'TensorFlow', c: 'fw', rel: [] },
+    { n: 'OpenCV', c: 'fw', rel: [] },
+    { n: 'FastAPI', c: 'fw', rel: [] },
+    { n: 'REST APIs', c: 'fw', rel: [] },
+
+    { n: 'React.js', c: 'web', rel: [] },
+    { n: 'Node.js', c: 'web', rel: [] },
+    { n: 'MERN Stack', c: 'web', rel: [] },
+    { n: 'Redux', c: 'web', rel: [] },
+    { n: 'Zustand', c: 'web', rel: [] },
+    { n: 'ReactFlow', c: 'web', rel: ['voice'] },
+    { n: 'SQL', c: 'web', rel: [] },
+
+    { n: 'Speech-to-Text', c: 'speech', rel: ['s10', 'notes', 'voice', 'form'] },
+    { n: 'Text-to-Speech', c: 'speech', rel: ['s10', 'voice'] },
+    { n: 'Twilio', c: 'speech', rel: ['voice'] },
+    { n: 'Telnyx', c: 'speech', rel: ['voice'] },
+    { n: 'Plivo', c: 'speech', rel: ['voice'] },
+    { n: 'Deepgram', c: 'speech', rel: ['s10'] },
+    { n: 'AssemblyAI', c: 'speech', rel: ['s10'] },
+    { n: 'ElevenLabs', c: 'speech', rel: ['s10'] },
+    { n: 'OpenAI', c: 'speech', rel: ['s10'] },
+    { n: 'Sarvam AI', c: 'speech', rel: ['s10'] },
+
+    { n: 'ModMed', c: 'int', rel: ['notes'] },
+    { n: 'eCW', c: 'int', rel: ['notes'] },
+    { n: 'Athena', c: 'int', rel: ['notes'] },
+    { n: 'HIPAA', c: 'int', rel: ['notes', 'chat'] },
+    { n: 'Meta', c: 'int', rel: ['campaign'] },
+    { n: 'LinkedIn', c: 'int', rel: ['campaign'] },
+    { n: 'X (Twitter)', c: 'int', rel: ['campaign'] },
+    { n: 'YouTube', c: 'int', rel: ['campaign'] },
+  ],
+
+  experience: {
+    key: 's10',
+    role: 'ML and DS Engineer',
+    company: 'S10 Healthcare',
+    period: 'Sep 2024 – Present',
+    points: [
+      { i: '🚀', t: 'Deployed <strong>about 28 AI agents</strong> to production. They run without manual intervention and fall back automatically when something fails.' },
+      { i: '🧭', t: 'Built multi-agent systems with <strong>dynamic routing, tool calling, RAG pipelines</strong> and workflow orchestration, integrated with telephony systems.' },
+      { i: '🧩', t: 'Created an internal <strong>workflow-creation framework</strong> for agentic AI using LangChain and LangGraph.' },
+      { i: '🎙️', t: 'Engineered <strong>speech-to-text and text-to-speech pipelines</strong> for conversational AI in healthcare and other industries.' },
+      { i: '⚡', t: 'Deployed NLP models on commercial and open-source frameworks, <strong>cutting latency</strong> and improving application efficiency.' },
+      { i: '🧠', t: 'Designed <strong>memory, context and token management</strong> so conversational agents sound human.' },
+    ],
+  },
+
+  journey: [
+    { y: '2018', t: 'Started B.E. Computer Science', d: 'Joined University College, Panruti, to study Computer Science Engineering.' },
+    { y: '2022', t: 'Graduated, CGPA 8.4', d: 'Finished the B.E. with a CGPA of 8.4 and also completed a Python full stack development course.' },
+    { y: 'Aug 2023', t: 'PCAP certified', d: 'Earned PCAP – Certified Associate in Python Programming from the Python Institute.' },
+    { y: 'Sep 2024', t: 'Joined S10 Healthcare', d: 'Started as ML and DS Engineer, building conversational and agentic AI for healthcare and other industries.' },
+    { y: 'Now', t: '~28 agents in production', d: 'Running multi-agent voice assistants, speech pipelines and HIPAA-compliant apps with EHR integration.' },
+  ],
+
+  principles: [
+    { i: '🛟', t: 'Fail safely', d: 'Agents fall back automatically when something fails, so they keep running without manual intervention.' },
+    { i: '🧠', t: 'Sound human', d: 'Memory, context and token management keep long conversations coherent.' },
+    { i: '🔐', t: 'HIPAA by default', d: 'Patient data stays inside HIPAA-compliant workflows, from the EHR to the chat.' },
+    { i: '🔁', t: 'Keep a backup', d: 'Open-source models paired with third-party backup services, for reliability.' },
+  ],
+
+  projects: [
+    {
+      key: 'notes', icon: '🩺', title: 'Medical Notes Generation with EHR Integration', cats: ['health'], feature: true,
+      short: 'A production pipeline that records patient visits, transcribes them live, writes encounter notes with multiple LLMs, and posts them to the EHR.',
+      points: [
+        'Records visits, transcribes live, generates encounter notes with multiple LLMs, and posts them to the EHR.',
+        'Pulls appointments directly from the EHR.',
+        'Runs open-source models with third-party backup services.',
+        'The whole workflow is HIPAA-compliant.',
+      ],
+      pipeline: ['Pull appointment from EHR', 'Record visit', 'Live transcription', 'Multi-LLM note', 'Post to EHR'],
+      tags: ['LLMs', 'Speech-to-Text', 'EHR', 'HIPAA', 'Open-source models'],
+      demo: 'notes',
+    },
+    {
+      key: 'voice', icon: '📞', title: 'Voice Assistant and Telephony Platform', cats: ['voice', 'health'], feature: true,
+      short: 'Multi-agent conversational AI that books appointments, makes follow-ups, answers enquiries and manages the front office, plus a full softphone.',
+      points: [
+        'Multi-agent conversational AI for appointment booking, follow-ups, general enquiries and front-office management.',
+        'Softphone with call history, live transcripts, call transfer, and handoff between AI and human agents.',
+        'Configurable call flows built with ReactFlow.',
+        'AI fax service that reads, analyzes and escalates incoming faxes and sends outgoing ones.',
+      ],
+      pipeline: ['Call in / out', 'Speech-to-Text', 'Agent router', 'Specialist agent', 'Text-to-Speech', 'Human handoff'],
+      tags: ['Multi-Agent', 'Telephony', 'ReactFlow', 'STT / TTS', 'Softphone'],
+      demo: 'voice',
+    },
+    {
+      key: 'campaign', icon: '📣', title: 'AI Campaign Management and Social Media Automation', cats: ['auto'],
+      short: 'An AI environment that plans weekly campaigns and runs social media end to end without human intervention.',
+      points: [
+        'Plans weekly WhatsApp, SMS and email campaigns.',
+        'Creates social media content, schedules it and posts it.',
+        'Replies to comments and DMs without human intervention.',
+      ],
+      pipeline: ['Weekly plan', 'Generate content', 'Schedule', 'Post', 'Reply to comments & DMs'],
+      tags: ['Agentic AI', 'WhatsApp', 'SMS', 'Email', 'Meta', 'LinkedIn', 'X', 'YouTube'],
+    },
+    {
+      key: 'chat', icon: '🔐', title: 'HIPAA-Compliant Patient Chat', cats: ['health'],
+      short: 'Secure chat for sending forms and sensitive patient data, with AI feedback analysis built in.',
+      points: [
+        'Secure chat for sending forms and sensitive patient data.',
+        'AI feedback analysis that resolves issues.',
+        'Routes positive feedback to Google reviews.',
+      ],
+      pipeline: ['Secure chat', 'Forms & patient data', 'AI feedback analysis', 'Resolve issue or route to Google reviews'],
+      tags: ['HIPAA', 'NLP', 'Feedback analysis'],
+    },
+    {
+      key: 'insurance', icon: '🛡️', title: 'Insurance Assistant', cats: ['auto'],
+      short: 'Gives field agents plan suggestions, competitor comparisons and dynamic quotations.',
+      points: ['Plan suggestions for field agents.', 'Competitor comparisons.', 'Dynamic quotations.'],
+      pipeline: ['Customer needs', 'Plan suggestions', 'Competitor comparison', 'Dynamic quotation'],
+      tags: ['AI assistant', 'LLMs'],
+    },
+    {
+      key: 'website', icon: '🌐', title: 'AI Website Builder', cats: ['auto'],
+      short: 'The AI builds and hosts a website from client requirements, with a blog writer included.',
+      points: ['Builds a website from client requirements.', 'Hosts it.', 'Includes an AI blog writer.'],
+      pipeline: ['Client requirements', 'AI builds the site', 'Hosting', 'Blog writer'],
+      tags: ['Generative AI', 'Web'],
+    },
+    {
+      key: 'form', icon: '📝', title: 'AI Form Builder', cats: ['auto', 'voice'],
+      short: 'Build forms manually or with AI, and fill them by voice or by uploading a document.',
+      points: ['Manual and AI-generated forms.', 'Voice filling.', 'Document upload.'],
+      pipeline: ['Manual or AI form', 'Voice filling', 'Document upload', 'Completed form'],
+      tags: ['Generative AI', 'Speech-to-Text'],
+    },
+  ],
+};
